@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Calculator</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, #667eea, #764ba2, #6b8cff, #8360c3);
+            background-size: 400% 400%;
+            animation: gradientMove 10s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            width: 420px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            color: white;
+            text-align: center;
+            transition: transform 0.4s ease;
+        }
+
+        .container:hover {
+            transform: scale(1.03);
+        }
+
+        h2 {
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-top: 15px;
+            font-weight: 500;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            box-shadow: 0 0 10px #fff;
+            transform: scale(1.02);
+        }
+
+        button {
+            margin-top: 25px;
+            width: 100%;
+            padding: 14px;
+            border-radius: 30px;
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+            background: linear-gradient(90deg, #ff512f, #dd2476);
+            transition: 0.4s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+            background: linear-gradient(90deg, #dd2476, #ff512f);
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 12px;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        .eligible {
+            color: #00ff88;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .not-eligible {
+            color: #ff4d4d;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .sub-text {
+            margin-top: 8px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(10px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Attendance Calculator</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Total Classes</label>
+        <input type="number" name="total" required>
+
+        <label>Classes Attended</label>
+        <input type="number" name="attended" required>
+
+        <button type="submit">Calculate</button>
+    </form>
+
+    {% if percentage %}
+    <div class="result">
+        <h3>{{ percentage }}%</h3>
+
+        {% if eligible %}
+            <p class="eligible">Eligible ✅</p>
+            <p class="sub-text">
+                You can miss <strong>{{ can_miss }}</strong> more classes.
+            </p>
+        {% else %}
+            <p class="not-eligible">Not Eligible ❌</p>
+            <p class="sub-text">
+                Attend <strong>{{ needed }}</strong> more classes to reach 75%.
+            </p>
+        {% endif %}
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
